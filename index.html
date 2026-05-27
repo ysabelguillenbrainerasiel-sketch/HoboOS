@@ -16,15 +16,13 @@
 
 body { background: #050505; color: #00ff41; font-family: 'Courier New', monospace; padding: 20px; }
 
-h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 20px; font-size: 1.3em; }
+h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 6px; font-size: 1.3em; }
 
-
+.model-tag { color: #555; font-size: 0.75em; margin-bottom: 14px; }
 
 .api-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 
 .api-row input { flex: 1; min-width: 200px; background: #111; color: #fff; border: 1px solid #333; padding: 10px; font-family: 'Courier New', monospace; }
-
-
 
 .pipeline { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
 
@@ -42,9 +40,7 @@ h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 20px; fo
 
 .arrow { color: #333; font-size: 1.2em; }
 
-
-
-#log { height: 58vh; overflow-y: auto; border: 1px solid #1a1a1a; padding: 15px; background: #0a0a0a; margin-bottom: 12px; }
+#log { height: 55vh; overflow-y: auto; border: 1px solid #1a1a1a; padding: 15px; background: #0a0a0a; margin-bottom: 12px; }
 
 #log p { margin: 4px 0; line-height: 1.6; font-size: 0.88em; }
 
@@ -62,15 +58,13 @@ h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 20px; fo
 
 .msg-error { color: #ff4141; }
 
-
-
 .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 
 .input-row { display: flex; gap: 8px; }
 
 .input-row input { flex: 1; background: #111; color: #fff; border: 1px solid #333; padding: 10px; font-family: 'Courier New', monospace; }
 
-.btn { padding: 10px 16px; border: none; cursor: pointer; font-family: 'Courier New', monospace; font-weight: bold; transition: opacity 0.2s; }
+.btn { padding: 10px 16px; border: none; cursor: pointer; font-family: 'Courier New', monospace; font-weight: bold; }
 
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -82,14 +76,6 @@ h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 20px; fo
 
 .btn-gray { background: #222; color: #aaa; border: 1px solid #333; }
 
-
-
-.model-tag { color: #555; font-size: 0.75em; margin-bottom: 14px; }
-
-.spinner { display: inline-block; animation: spin 1s linear infinite; }
-
-@keyframes spin { to { transform: rotate(360deg); } }
-
 </style>
 
 </head>
@@ -98,9 +84,9 @@ h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 20px; fo
 
 
 
-<h1>// HOBO AGENT OS v2.0</h1>
+<h1>// HOBO AGENT OS v3.0</h1>
 
-<div class="model-tag">⚡ Powered by OpenRouter — Modelos 100% Gratuitos</div>
+<div class="model-tag" id="modelTag">⚡ Iniciando...</div>
 
 
 
@@ -114,17 +100,11 @@ h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 20px; fo
 
 
 
-<!-- Pipeline visual -->
-
 <div class="pipeline">
 
 <div class="agent-box" id="box-search">
 
-<span class="icon">🔍</span>
-
-<strong>BUSCADOR</strong>
-
-<div class="label">Agente 1</div>
+<span class="icon">🔍</span><strong>BUSCADOR</strong><div class="label">Agente 1</div>
 
 </div>
 
@@ -132,11 +112,7 @@ h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 20px; fo
 
 <div class="agent-box" id="box-analyze">
 
-<span class="icon">🧠</span>
-
-<strong>ANALISTA</strong>
-
-<div class="label">Agente 2</div>
+<span class="icon">🧠</span><strong>ANALISTA</strong><div class="label">Agente 2</div>
 
 </div>
 
@@ -144,11 +120,7 @@ h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 20px; fo
 
 <div class="agent-box" id="box-code">
 
-<span class="icon">⚙️</span>
-
-<strong>CODER</strong>
-
-<div class="label">Agente 3</div>
+<span class="icon">⚙️</span><strong>CODER</strong><div class="label">Agente 3</div>
 
 </div>
 
@@ -156,11 +128,7 @@ h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 20px; fo
 
 <div class="agent-box" id="box-critic">
 
-<span class="icon">🔬</span>
-
-<strong>CRÍTICO</strong>
-
-<div class="label">Agente 4</div>
+<span class="icon">🔬</span><strong>CRÍTICO</strong><div class="label">Agente 4</div>
 
 </div>
 
@@ -186,11 +154,7 @@ h1 { text-shadow: 0 0 10px #00ff41; letter-spacing: 4px; margin-bottom: 20px; fo
 
 <div class="input-row">
 
-<input type="text" id="userInput"
-
-placeholder="¿Qué quieres construir? Ej: una calculadora animada en HTML/CSS/JS"
-
-onkeydown="if(event.key==='Enter') runPipeline()">
+<input type="text" id="userInput" placeholder="¿Qué quieres construir?" onkeydown="if(event.key==='Enter') runPipeline()">
 
 <button class="btn btn-green" id="btnRun" onclick="runPipeline()">▶ Ejecutar</button>
 
@@ -198,15 +162,13 @@ onkeydown="if(event.key==='Enter') runPipeline()">
 
 
 
-<!-- Preview iframe oculto -->
-
 <div id="previewBox" style="display:none; margin-top:16px;">
 
 <div style="color:#555; font-size:0.8em; margin-bottom:6px;">— PREVIEW EN VIVO —</div>
 
 <iframe id="previewFrame" style="width:100%; height:400px; border:1px solid #333; background:#fff;"></iframe>
 
-<button class="btn btn-gray" style="margin-top:8px;" onclick="closePreview()">✕ Cerrar Preview</button>
+<button class="btn btn-gray" style="margin-top:8px;" onclick="closePreview()">✕ Cerrar</button>
 
 </div>
 
@@ -214,19 +176,35 @@ onkeydown="if(event.key==='Enter') runPipeline()">
 
 <script>
 
-// ── CONFIG ──────────────────────────────────────────────
+// Lista de modelos gratis para intentar en orden
 
-const MODEL = 'mistralai/mistral-7b-instruct:free'; // gratis en OpenRouter
+const FREE_MODELS = [
 
-const MAX_RETRIES = 2; // veces que el Crítico puede pedirle correcciones al Coder
+'nousresearch/deephermes-3-mistral-24b-preview:free',
+
+'google/gemma-3-4b-it:free',
+
+'meta-llama/llama-3.2-3b-instruct:free',
+
+'microsoft/phi-3-mini-128k-instruct:free',
+
+'openchat/openchat-7b:free',
+
+'qwen/qwen3-8b:free',
+
+'mistralai/mistral-7b-instruct:free'
+
+];
 
 
+
+const MAX_RETRIES = 2;
 
 let lastCode = '';
 
+let workingModel = null;
 
 
-// ── KEY ──────────────────────────────────────────────────
 
 function saveKey() {
 
@@ -236,99 +214,103 @@ if (!val) { log('error', '⚠ Escribe una key primero.'); return; }
 
 localStorage.setItem('orKey', val);
 
-log('system', '✔ API Key guardada: ' + val.slice(0,8) + '...');
+workingModel = null; // resetear modelo al cambiar key
+
+log('system', '✔ API Key guardada.');
+
+findWorkingModel();
 
 }
+
+
 
 function getKey() { return localStorage.getItem('orKey'); }
 
 
 
-// ── LOG ──────────────────────────────────────────────────
+// Encuentra automáticamente el primer modelo que funcione
 
-function log(type, text) {
+async function findWorkingModel() {
 
-const el = document.getElementById('log');
+log('system', '🔎 Buscando modelo disponible...');
 
-const p = document.createElement('p');
-
-p.className = 'msg-' + type;
-
-p.textContent = text;
-
-el.appendChild(p);
-
-el.scrollTop = el.scrollHeight;
-
-}
-
-function logResult(code) {
-
-const el = document.getElementById('log');
-
-const p = document.createElement('p');
-
-p.className = 'msg-result';
-
-p.textContent = code;
-
-el.appendChild(p);
-
-el.scrollTop = el.scrollHeight;
-
-}
-
-function clearLog() {
-
-document.getElementById('log').innerHTML = '';
-
-resetBoxes();
-
-lastCode = '';
-
-document.getElementById('btnDownload').disabled = true;
-
-document.getElementById('btnPreview').disabled = true;
-
-closePreview();
-
-}
+document.getElementById('modelTag').textContent = '⚡ Buscando modelo gratuito disponible...';
 
 
 
-// ── BOXES ────────────────────────────────────────────────
+for (const model of FREE_MODELS) {
 
-function setActive(id) {
+try {
 
-['box-search','box-analyze','box-code','box-critic']
+const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
 
-.forEach(b => document.getElementById(b).className = 'agent-box');
+method: 'POST',
 
-if (id) document.getElementById(id).className = 'agent-box active';
+headers: {
+
+'Content-Type': 'application/json',
+
+'Authorization': 'Bearer ' + getKey(),
+
+'HTTP-Referer': window.location.href,
+
+'X-Title': 'Hobo Agent OS'
+
+},
+
+body: JSON.stringify({
+
+model: model,
+
+messages: [{ role: 'user', content: 'di solo: ok' }],
+
+max_tokens: 5
+
+})
+
+});
+
+
+
+if (res.ok) {
+
+workingModel = model;
+
+const shortName = model.split('/')[1] || model;
+
+log('system', `✔ Modelo activo: ${shortName}`);
+
+document.getElementById('modelTag').textContent = `⚡ Modelo activo: ${shortName} (gratis)`;
+
+return true;
 
 }
 
-function setDone(id) { document.getElementById(id).className = 'agent-box done'; }
-
-function setError(id) { document.getElementById(id).className = 'agent-box error'; }
-
-function resetBoxes() {
-
-['box-search','box-analyze','box-code','box-critic']
-
-.forEach(b => document.getElementById(b).className = 'agent-box');
+} catch(e) { /* intentar siguiente */ }
 
 }
 
 
 
-// ── API CALL ─────────────────────────────────────────────
+log('error', '❌ Ningún modelo gratuito disponible ahora. Intenta en unos minutos.');
+
+document.getElementById('modelTag').textContent = '⚠ Sin modelo disponible';
+
+return false;
+
+}
+
+
 
 async function callAI(systemPrompt, userPrompt) {
 
-const key = getKey();
+if (!workingModel) {
 
-if (!key) throw new Error('Sin API Key — guárdala primero.');
+const found = await findWorkingModel();
+
+if (!found) throw new Error('No hay modelos disponibles ahora mismo.');
+
+}
 
 
 
@@ -340,7 +322,7 @@ headers: {
 
 'Content-Type': 'application/json',
 
-'Authorization': 'Bearer ' + key,
+'Authorization': 'Bearer ' + getKey(),
 
 'HTTP-Referer': window.location.href,
 
@@ -350,7 +332,7 @@ headers: {
 
 body: JSON.stringify({
 
-model: MODEL,
+model: workingModel,
 
 messages: [
 
@@ -372,7 +354,17 @@ const data = await res.json();
 
 
 
-if (res.status === 429) throw new Error('Límite de peticiones alcanzado. Espera 1 min.');
+if (res.status === 404) {
+
+// ese modelo dejó de funcionar, buscar otro
+
+workingModel = null;
+
+throw new Error('Modelo no disponible, reintentando...');
+
+}
+
+if (res.status === 429) throw new Error('Límite alcanzado. Espera 1 min.');
 
 if (!res.ok) throw new Error(`Error ${res.status}: ${data?.error?.message || 'desconocido'}`);
 
@@ -384,7 +376,75 @@ return data.choices?.[0]?.message?.content?.trim() || '';
 
 
 
-// ── PIPELINE ─────────────────────────────────────────────
+function log(type, text) {
+
+const el = document.getElementById('log');
+
+const p = document.createElement('p');
+
+p.className = 'msg-' + type;
+
+p.textContent = text;
+
+el.appendChild(p);
+
+el.scrollTop = el.scrollHeight;
+
+}
+
+
+
+function logResult(code) {
+
+const el = document.getElementById('log');
+
+const p = document.createElement('p');
+
+p.className = 'msg-result';
+
+p.textContent = code;
+
+el.appendChild(p);
+
+el.scrollTop = el.scrollHeight;
+
+}
+
+
+
+function clearLog() {
+
+document.getElementById('log').innerHTML = '';
+
+resetBoxes();
+
+lastCode = '';
+
+document.getElementById('btnDownload').disabled = true;
+
+document.getElementById('btnPreview').disabled = true;
+
+closePreview();
+
+}
+
+
+
+function setActive(id) {
+
+['box-search','box-analyze','box-code','box-critic'].forEach(b => document.getElementById(b).className = 'agent-box');
+
+if (id) document.getElementById(id).className = 'agent-box active';
+
+}
+
+function setDone(id) { document.getElementById(id).className = 'agent-box done'; }
+
+function setError(id) { document.getElementById(id).className = 'agent-box error'; }
+
+function resetBoxes() { ['box-search','box-analyze','box-code','box-critic'].forEach(b => document.getElementById(b).className = 'agent-box'); }
+
+
 
 async function runPipeline() {
 
@@ -394,7 +454,7 @@ const task = input.value.trim();
 
 if (!task) return;
 
-if (!getKey()) { log('error', '⚠ Guarda la API Key de OpenRouter primero.'); return; }
+if (!getKey()) { log('error', '⚠ Guarda la API Key primero.'); return; }
 
 
 
@@ -414,61 +474,57 @@ closePreview();
 
 
 
-log('system', '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+log('system', '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
 log('system', '▶ TAREA: ' + task);
 
-log('system', '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+log('system', '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
 
 
 try {
 
-// ── AGENTE 1: BUSCADOR ─────────────────────────
+// AGENTE 1
 
 setActive('box-search');
 
-log('search', '🔍 [AGENTE 1 — BUSCADOR] Recopilando información técnica...');
-
-
+log('search', '🔍 [AGENTE 1 — BUSCADOR] Recopilando información...');
 
 const searchInfo = await callAI(
 
-'Eres un agente investigador técnico. Recopila información relevante, conceptos, mejores prácticas y requisitos técnicos sobre el tema dado. NO escribas código, solo información técnica detallada.',
+'Eres un investigador técnico. Recopila información, conceptos y requisitos técnicos sobre el tema. NO escribas código.',
 
 'TEMA: ' + task
 
 );
 
-log('search', '🔍 Info recopilada: ' + searchInfo.slice(0, 200) + '...');
+log('search', '🔍 ' + searchInfo.slice(0, 150) + '...');
 
 setDone('box-search');
 
 
 
-// ── AGENTE 2: ANALISTA ─────────────────────────
+// AGENTE 2
 
 setActive('box-analyze');
 
 log('analyze', '🧠 [AGENTE 2 — ANALISTA] Diseñando arquitectura...');
 
-
-
 const analysis = await callAI(
 
-'Eres un arquitecto de software. Analiza la información técnica recibida y crea un plan de implementación detallado: componentes, estructura, y pasos a seguir. NO escribas código, solo el plan.',
+'Eres un arquitecto de software. Analiza la información y crea un plan de implementación. NO escribas código.',
 
-`INFORMACIÓN TÉCNICA:\n${searchInfo}\n\nTAREA ORIGINAL: ${task}`
+`INFO:\n${searchInfo}\n\nTAREA: ${task}`
 
 );
 
-log('analyze', '🧠 Plan listo: ' + analysis.slice(0, 200) + '...');
+log('analyze', '🧠 ' + analysis.slice(0, 150) + '...');
 
 setDone('box-analyze');
 
 
 
-// ── AGENTE 3 + AGENTE 4: CODER + CRÍTICO (loop) ─
+// AGENTE 3 + 4 loop
 
 let code = '';
 
@@ -480,29 +536,21 @@ let approved = false;
 
 while (attempt <= MAX_RETRIES && !approved) {
 
-// AGENTE 3: CODER
-
 setActive('box-code');
 
 log('code', `⚙️ [AGENTE 3 — CODER] Escribiendo código (intento ${attempt + 1})...`);
 
 
 
-const coderSystem = 'Eres un programador experto. Escribe SOLO el código completo y funcional, sin explicaciones. El código debe estar listo para usarse.';
-
 const coderUser = attempt === 0
 
-? `PLAN DE IMPLEMENTACIÓN:\n${analysis}\n\nTAREA: ${task}\n\nEscribe el código completo.`
+? `PLAN:\n${analysis}\n\nTAREA: ${task}\n\nEscribe el código completo.`
 
-: `El código anterior tuvo este problema:\n${code}\n\nCorrígelo completamente. Escribe SOLO el código corregido.`;
-
-
-
-code = await callAI(coderSystem, coderUser);
+: `Corrige este error en el código:\n${code}\n\nEscribe SOLO el código corregido.`;
 
 
 
-// limpia backticks si el modelo los incluye
+code = await callAI('Eres un programador experto. Escribe SOLO el código completo y funcional, sin explicaciones.', coderUser);
 
 code = code.replace(/^```[\w]*\n?/gm, '').replace(/```$/gm, '').trim();
 
@@ -510,25 +558,19 @@ setDone('box-code');
 
 
 
-// AGENTE 4: CRÍTICO
-
 setActive('box-critic');
 
-log('critic', '🔬 [AGENTE 4 — CRÍTICO] Revisando código...');
-
-
+log('critic', '🔬 [AGENTE 4 — CRÍTICO] Revisando...');
 
 const review = await callAI(
 
-'Eres un revisor de código estricto. Analiza el código y responde EXACTAMENTE con una de estas dos opciones:\n1. Si el código es correcto y funcional: responde solo "APROBADO"\n2. Si tiene errores: responde "ERROR:" seguido de una descripción corta del problema.',
+'Eres un revisor de código. Responde SOLO "APROBADO" si el código es correcto, o "ERROR: [descripción]" si tiene problemas.',
 
-`CÓDIGO A REVISAR:\n${code}\n\nTAREA ORIGINAL: ${task}`
+`CÓDIGO:\n${code}\n\nTAREA: ${task}`
 
 );
 
-
-
-log('critic', '🔬 Veredicto: ' + review.slice(0, 150));
+log('critic', '🔬 ' + review.slice(0, 100));
 
 
 
@@ -540,53 +582,25 @@ setDone('box-critic');
 
 } else {
 
-log('critic', '🔬 Errores encontrados, enviando al Coder para corrección...');
-
 setError('box-critic');
 
-// el mensaje de error se pasa al coder en la siguiente iteración
-
-code = review; // pasamos el error como contexto
+code = review;
 
 attempt++;
 
-if (attempt > MAX_RETRIES) {
-
-log('critic', '⚠ Límite de reintentos alcanzado. Mostrando mejor versión.');
-
-// recuperar el último código real
-
-code = await callAI(
-
-'Eres un programador experto. Escribe SOLO el código completo y funcional.',
-
-`PLAN:\n${analysis}\n\nTAREA: ${task}`
-
-);
-
-code = code.replace(/^```[\w]*\n?/gm, '').replace(/```$/gm, '').trim();
-
-setDone('box-critic');
-
-}
-
 }
 
 }
 
 
-
-// ── RESULTADO FINAL ────────────────────────────
 
 lastCode = code;
 
-log('system', '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+log('system', '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
-log('system', '✅ CÓDIGO FINAL ' + (approved ? '(APROBADO por el Crítico)' : '(mejor versión disponible)') + ':');
+log('system', '✅ CÓDIGO FINAL:');
 
-logResult(code);
-
-
+logResult(lastCode);
 
 document.getElementById('btnDownload').disabled = false;
 
@@ -594,7 +608,7 @@ document.getElementById('btnPreview').disabled = false;
 
 
 
-} catch (e) {
+} catch(e) {
 
 log('error', '❌ ' + e.message);
 
@@ -610,17 +624,11 @@ document.getElementById('btnRun').disabled = false;
 
 
 
-// ── DESCARGAR CÓDIGO ─────────────────────────────────────
-
 function downloadCode() {
 
 if (!lastCode) return;
 
-const isHTML = lastCode.trim().toLowerCase().startsWith('<!doctype') ||
-
-lastCode.trim().toLowerCase().startsWith('<html');
-
-const ext = isHTML ? 'html' : 'js';
+const isHTML = lastCode.trim().toLowerCase().startsWith('<!doctype') || lastCode.trim().toLowerCase().startsWith('<html');
 
 const blob = new Blob([lastCode], { type: 'text/plain' });
 
@@ -628,35 +636,25 @@ const a = document.createElement('a');
 
 a.href = URL.createObjectURL(blob);
 
-a.download = `hobo_output_${Date.now()}.${ext}`;
+a.download = `hobo_output_${Date.now()}.${isHTML ? 'html' : 'js'}`;
 
 a.click();
-
-URL.revokeObjectURL(a.href);
-
-log('system', `✔ Código descargado como .${ext}`);
 
 }
 
 
-
-// ── PREVIEW ───────────────────────────────────────────────
 
 function previewCode() {
 
 if (!lastCode) return;
 
-const box = document.getElementById('previewBox');
+document.getElementById('previewBox').style.display = 'block';
 
-const frame = document.getElementById('previewFrame');
-
-box.style.display = 'block';
-
-frame.srcdoc = lastCode;
-
-log('system', '👁 Preview activado.');
+document.getElementById('previewFrame').srcdoc = lastCode;
 
 }
+
+
 
 function closePreview() {
 
@@ -668,15 +666,23 @@ document.getElementById('previewFrame').srcdoc = '';
 
 
 
-// ── INICIO ────────────────────────────────────────────────
-
 (function init() {
 
-if (getKey()) log('system', '✔ Key detectada. Sistema listo.');
+document.getElementById('modelTag').textContent = '⚡ Powered by OpenRouter — Auto-selección de modelo gratis';
 
-else log('system', '⚠ Ve a openrouter.ai/keys, crea una key gratis y pégala arriba.');
+if (getKey()) {
 
-log('system', `Modelo activo: ${MODEL}`);
+log('system', '✔ Key detectada. Buscando modelo disponible...');
+
+findWorkingModel();
+
+} else {
+
+log('system', '⚠ Ve a openrouter.ai/keys → crea una key gratis → pégala arriba.');
+
+document.getElementById('modelTag').textContent = '⚡ Esperando API Key...';
+
+}
 
 })();
 
